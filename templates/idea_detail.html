@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}{{ idea['project_title'] }} - IdeaHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-10">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ url_for('index') }}">All Ideas</a></li>
+                <li class="breadcrumb-item active">Idea Details</li>
+            </ol>
+        </nav>
+
+        <div class="card">
+            <div class="card-header">
+                <h1 class="h3 mb-0">{{ idea['project_title'] }}</h1>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <strong>Submitted by:</strong> {{ idea['author_name'] }}
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <strong>Date added:</strong> {{ idea['date_added'][:10] }}
+                    </div>
+                </div>
+
+                {% if idea['keywords'] %}
+                <div class="mb-4">
+                    <strong>Tags:</strong>
+                    {% for keyword in idea['keywords'].split(',') %}
+                        <span class="badge bg-primary me-1">{{ keyword.strip() }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+                <div class="idea-description">
+                    <h5>Project Description:</h5>
+                    <p class="lead">{{ idea['description'] }}</p>
+                </div>
+            </div>
+            <div class="card-footer">
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('index') }}" class="btn btn-secondary">← Back to All Ideas</a>
+                    <a href="{{ url_for('random_idea') }}" class="btn btn-outline-primary">🎲 Random Idea</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

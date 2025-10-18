@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Idea - IdeaHub{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h1 class="mb-4">Share Your Project Idea</h1>
+        
+        <form method="post">
+            <div class="mb-3">
+                <label for="author_name" class="form-label">Your Name *</label>
+                <input type="text" class="form-control" id="author_name" name="author_name" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="project_title" class="form-label">Project Title *</label>
+                <input type="text" class="form-control" id="project_title" name="project_title" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Project Description *</label>
+                <textarea class="form-control" id="description" name="description" rows="6" required 
+                          placeholder="Describe your project idea in detail..."></textarea>
+            </div>
+
+            <!-- Updated Keywords Section with Dropdown Checkboxes -->
+            <div class="mb-3">
+                <label class="form-label">Project Categories/Tags *</label>
+                <div class="dropdown">
+                    <button class="btn btn-outline-secondary dropdown-toggle w-100 text-start" type="button" 
+                            id="categoryDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        Select categories (click to choose)
+                    </button>
+                    <div class="dropdown-menu p-3" aria-labelledby="categoryDropdown" style="width: 100%;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="web-development" id="webDev">
+                                    <label class="form-check-label" for="webDev">
+                                        🌐 Web Development
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="mobile-app" id="mobileApp">
+                                    <label class="form-check-label" for="mobileApp">
+                                        📱 Mobile App
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="machine-learning" id="ml">
+                                    <label class="form-check-label" for="ml">
+                                        🤖 Machine Learning
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="data-science" id="dataScience">
+                                    <label class="form-check-label" for="dataScience">
+                                        📊 Data Science
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="iot" id="iot">
+                                    <label class="form-check-label" for="iot">
+                                        🔌 IoT
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="game-development" id="gameDev">
+                                    <label class="form-check-label" for="gameDev">
+                                        🎮 Game Development
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="desktop-app" id="desktopApp">
+                                    <label class="form-check-label" for="desktopApp">
+                                        💻 Desktop Application
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="api" id="api">
+                                    <label class="form-check-label" for="api">
+                                        🔗 API Development
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="automation" id="automation">
+                                    <label class="form-check-label" for="automation">
+                                        ⚙️ Automation
+                                    </label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="education" id="education">
+                                    <label class="form-check-label" for="education">
+                                        📚 Education
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-2">
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input category-checkbox" type="checkbox" value="other" id="other">
+                                    <label class="form-check-label" for="other">
+                                        ❓ Other
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Hidden input to store selected categories -->
+                <input type="hidden" name="keywords" id="keywordsInput" required>
+                
+                <!-- Display selected categories -->
+                <div id="selectedCategories" class="mt-2">
+                    <small class="text-muted">No categories selected yet</small>
+                </div>
+                
+                <div class="form-text">Choose relevant categories for your project. At least one category is required.</div>
+            </div>
+
+            <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                <a href="{{ url_for('index') }}" class="btn btn-secondary me-md-2">Cancel</a>
+                <button type="submit" class="btn btn-primary">Submit Idea</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const categoryCheckboxes = document.querySelectorAll('.category-checkbox');
+    const keywordsInput = document.getElementById('keywordsInput');
+    const selectedCategoriesDiv = document.getElementById('selectedCategories');
+    const dropdownButton = document.getElementById('categoryDropdown');
+
+    function updateSelectedCategories() {
+        const selectedCategories = [];
+        categoryCheckboxes.forEach(checkbox => {
+            if (checkbox.checked) {
+                selectedCategories.push(checkbox.value);
+            }
+        });
+
+        // Update hidden input
+        keywordsInput.value = selectedCategories.join(', ');
+
+        // Update display
+        if (selectedCategories.length > 0) {
+            const badges = selectedCategories.map(category => 
+                `<span class="badge bg-primary me-1">${category}</span>`
+            ).join('');
+            selectedCategoriesDiv.innerHTML = badges;
+            
+            // Update dropdown button text
+            dropdownButton.textContent = `Selected (${selectedCategories.length}) categories - click to modify`;
+        } else {
+            selectedCategoriesDiv.innerHTML = '<small class="text-muted">No categories selected yet</small>';
+            dropdownButton.textContent = 'Select categories (click to choose)';
+        }
+    }
+
+    // Initialize
+    updateSelectedCategories();
+
+    // Add event listeners to all checkboxes
+    categoryCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', updateSelectedCategories);
+    });
+
+    // Prevent dropdown from closing when clicking inside
+    document.querySelector('.dropdown-menu').addEventListener('click', function(e) {
+        e.stopPropagation();
+    });
+});
+</script>
+{% endblock %}

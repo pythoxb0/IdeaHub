@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Project Ideas</h1>
+        <a href="{{ url_for('add_idea') }}" class="btn btn-primary">+ Add New Idea</a>
+    </div>
+
+    {% if ideas %}
+        <div class="row">
+            {% for idea in ideas %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ idea['project_title'] }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">By {{ idea['author_name'] }}</h6>
+                        <p class="card-text">
+                            {{ idea['description'][:150] }}{% if idea['description']|length > 150 %}...{% endif %}
+                        </p>
+                        {% if idea['keywords'] %}
+                        <div class="mb-2">
+                            {% for keyword in idea['keywords'].split(',') %}
+                                <span class="badge bg-secondary me-1">{{ keyword.strip() }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-footer">
+                        <small class="text-muted">
+                            Added {{ idea['date_added'][:10] }}
+                        </small>
+                        <a href="{{ url_for('idea_detail', idea_id=idea['id']) }}" class="btn btn-sm btn-outline-primary float-end">View Details</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <h3>No ideas yet!</h3>
+            <p class="text-muted">Be the first to share your project idea.</p>
+            <a href="{{ url_for('add_idea') }}" class="btn btn-primary">Add Your First Idea</a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
